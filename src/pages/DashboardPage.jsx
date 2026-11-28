@@ -250,7 +250,7 @@ export function DashboardPage() {
                       </linearGradient>
                     </defs>
                     <CartesianGrid strokeDasharray="3 3" stroke="#E0E8E0" />
-                    <XAxis dataKey="hour" tick={{ fontSize: 12, fill: '#43574C' }} interval={2} />
+                    <XAxis dataKey="hour" tick={{ fontSize: 11, fill: '#43574C' }} interval="preserveStartEnd" minTickGap={25} tickMargin={8} />
                     <YAxis width={44} tick={{ fontSize: 12, fill: '#43574C' }} />
                     <Tooltip
                       contentStyle={{
@@ -273,7 +273,7 @@ export function DashboardPage() {
                 ) : (
                   <AreaChart data={chartData} margin={{ top: 10, right: 16, left: 4, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#E0E8E0" />
-                    <XAxis dataKey="hour" tick={{ fontSize: 12, fill: '#43574C' }} interval={2} />
+                    <XAxis dataKey="hour" tick={{ fontSize: 11, fill: '#43574C' }} interval="preserveStartEnd" minTickGap={25} tickMargin={8} />
                     <YAxis width={44} tick={{ fontSize: 12, fill: '#43574C' }} />
                     <Tooltip
                       contentStyle={{
