@@ -9,7 +9,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { useAirQuality } from '../context/AirQualityContext';
+import { useAirQuality } from '../context/useAirQuality';
 import {
   calculateCommuteImpact,
   EMISSION_ASSUMPTIONS,

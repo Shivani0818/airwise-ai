@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Briefcase, Building2, GraduationCap, Home, Sparkles, Users } from 'lucide-react';
-import { useAirQuality } from '../context/AirQualityContext';
+import { useAirQuality } from '../context/useAirQuality';
 import { AqiBadge } from '../components/common/AqiBadge';
 import { GeminiBadge } from '../components/common/GeminiBadge';
 import { buildCommunityPlanRequest, GEMINI_STATUS, requestGemini } from '../services/geminiPlaceholderService';

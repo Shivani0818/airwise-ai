@@ -8,6 +8,7 @@ const system = `You are AirWise AI, an environmental guidance assistant. Use the
 const hits = new Map();
 function json(res, status, data) { res.writeHead(status, {'Content-Type':'application/json','Cache-Control':'no-store'}); res.end(JSON.stringify(data)); }
 export function createServer({fetcher=fetch, key=process.env.GEMINI_API_KEY, model=process.env.GEMINI_MODEL || 'gemini-2.5-flash'}={}) { return http.createServer(async (req,res)=>{
+ res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('X-Frame-Options', 'DENY'); res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin'); res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
  const path = new URL(req.url,'http://localhost').pathname;
  if(routes.has(path)) {
   if(req.method!=='POST') return json(res,405,{error:'Use POST.'});

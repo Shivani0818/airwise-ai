@@ -10,7 +10,7 @@ import {
   Wind,
   X,
 } from 'lucide-react';
-import { useAirQuality } from '../../context/AirQualityContext';
+import { useAirQuality } from '../../context/useAirQuality';
 import { getAqiMeta } from '../../utils/aqiUtils';
 
 const NAV_ITEMS = [

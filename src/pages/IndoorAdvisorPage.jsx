@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { CheckCircle2, Home, Shield, Wrench, Zap } from 'lucide-react';
-import { useAirQuality } from '../context/AirQualityContext';
+import { useAirQuality } from '../context/useAirQuality';
 import { AqiBadge } from '../components/common/AqiBadge';
 
 export function IndoorAdvisorPage() {

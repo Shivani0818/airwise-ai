@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { CalendarClock, Clock, ShieldCheck, Sparkles, Users } from 'lucide-react';
-import { useAirQuality } from '../context/AirQualityContext';
+import { useAirQuality } from '../context/useAirQuality';
 import { AqiBadge } from '../components/common/AqiBadge';
 import { CitySearchBar } from '../components/common/CitySearchBar';
 import { GeminiBadge } from '../components/common/GeminiBadge';
