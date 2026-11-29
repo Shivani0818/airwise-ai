@@ -227,3 +227,33 @@ choice at a time.
 ---
 
 ### AirWise AI — Breathe Smarter. Live Greener. 🌿
+
+
+## Automated Testing & Quality Assurance
+
+AirWise AI includes 74 automated tests covering AQI calculations, environmental impact, API integration, invalid inputs, and error handling.
+
+### Test Results
+
+| Metric | Result |
+|---|---|
+| Automated tests | 74/74 passed |
+| Test suites | 4/4 passed |
+| Statement coverage | 100% |
+| Branch coverage | 92.43% |
+| Function coverage | 100% |
+| Line coverage | 100% |
+
+Coverage applies to the tested utility and service modules.
+
+### Running Tests
+
+- `npm test` - Run automated tests.
+- `npm run test:server` - Run backend tests.
+- `npm run test:all` - Run all tests.
+- `npm run test:coverage` - Generate coverage reports.
+
+External API responses are mocked to avoid consuming API credits.
+
+GitHub Actions is configured for automated testing, coverage reporting and production build validation.
+
