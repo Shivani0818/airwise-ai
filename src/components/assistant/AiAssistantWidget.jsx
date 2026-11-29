@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Bot, MessageSquare, Send, Sparkles, X } from 'lucide-react';
-import { useAirQuality } from '../../context/AirQualityContext';
+import { useAirQuality } from '../../context/useAirQuality';
 import { buildAssistantRequest, GEMINI_STATUS, requestGemini } from '../../services/geminiPlaceholderService';
 
 const SUGGESTED_QUESTIONS = [

@@ -9,7 +9,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { useAirQuality } from '../context/AirQualityContext';
+import { useAirQuality } from '../context/useAirQuality';
 import { AqiBadge } from '../components/common/AqiBadge';
 import { getAqiMeta } from '../utils/aqiUtils';
 import { TRANSPORT_MODES } from '../utils/calculations';

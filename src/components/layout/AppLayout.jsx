@@ -3,7 +3,7 @@ import { Outlet } from 'react-router-dom';
 import { Menu, MapPin, Sparkles } from 'lucide-react';
 import { Sidebar } from './Sidebar';
 import { AiAssistantWidget } from '../assistant/AiAssistantWidget';
-import { useAirQuality } from '../../context/AirQualityContext';
+import { useAirQuality } from '../../context/useAirQuality';
 import { AqiBadge } from '../common/AqiBadge';
 
 export function AppLayout() {

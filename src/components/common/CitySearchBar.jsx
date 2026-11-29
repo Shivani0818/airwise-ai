@@ -22,23 +22,18 @@ export function CitySearchBar({ selectedCity, onSelectCity }) {
 
   useEffect(() => {
     const trimmed = query.trim();
-    if (trimmed.length < 2) {
-      setResults([]);
-      setSearchError(null);
-      setSearching(false);
-      return;
-    }
+    if (trimmed.length < 2) return;
 
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       setSearching(true);
       setSearchError(null);
       try {
-        const cities = await searchCities(trimmed, controller.signal);
+        const cities = await searchCities(trimmed, controller.signal); if (controller.signal.aborted) return;
         setResults(cities);
         setOpen(true);
       } catch (err) {
-        if (err.name === 'AbortError') return;
+        if (controller.signal.aborted || err.name === 'AbortError') return;
         setSearchError(err.message || 'City search failed.');
         setResults([]);
         setOpen(true);
@@ -57,7 +52,7 @@ export function CitySearchBar({ selectedCity, onSelectCity }) {
 
   const handleChoose = (city) => {
     onSelectCity(city);
-    setQuery('');
+    setQuery(''); setSearchError(null); setSearching(false);
     setResults([]);
     setOpen(false);
   };
@@ -91,7 +86,7 @@ export function CitySearchBar({ selectedCity, onSelectCity }) {
             placeholder="Search any city (e.g., Delhi, Noida, Patna, Beijing, London)..."
             value={query}
             onChange={(e) => {
-              setQuery(e.target.value);
+              setQuery(e.target.value); setResults([]); setSearchError(null); setSearching(e.target.value.trim().length >= 2); setOpen(false);
               if (e.target.value.trim().length >= 2) setOpen(true);
             }}
             onFocus={() => {
@@ -117,7 +112,7 @@ export function CitySearchBar({ selectedCity, onSelectCity }) {
                 type="button"
                 aria-label="Clear search"
                 onClick={() => {
-                  setQuery('');
+                  setQuery(''); setSearchError(null); setSearching(false);
                   setResults([]);
                   setOpen(false);
                 }}
